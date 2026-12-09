@@ -3,5 +3,12 @@ resource "aws_macie2_invitation_accepter" "macie2_invitation_accepters" {
 
   administrator_account_id = each.value.administrator_account_id
   region                   = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
